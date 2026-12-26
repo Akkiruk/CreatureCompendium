@@ -1,0 +1,6 @@
+new treasuretable "Compendium_Yuan_Ti"
+CanMerge 1
+new subtable "1,1"
+object category "T_Gold_Pocket_Normal",1,0,0,0,0,0,0,0
+new subtable "0,2;1,1"
+object category "T_Valuables_Gems",1,0,0,0,0,0,0,0

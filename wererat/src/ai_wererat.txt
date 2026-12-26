@@ -1,0 +1,6 @@
+USING rogue_smart
+
+// three on one, and gone as soon as it hurts
+MULTIPLIER_ENDPOS_ALLIES_NEARBY					0.05
+MULTIPLIER_TARGET_HEALTH_BIAS					0.20
+MULTIPLIER_ENDPOS_FLANKED					0.10

@@ -1,0 +1,5 @@
+[wererat] Wererats
+# three people over a suitcase in the sewers, up the pipes from the cesspool waypoint
+CTY_Main_A deal_1 Compendium_Wererat -115 22.8 792 lurks=COMPENDIUM_WERERAT_MASK called=@thief
+CTY_Main_A deal_2 Compendium_Wererat -112 22.2 791 faces=deal_1 lurks=COMPENDIUM_WERERAT_BRUISER_MASK called=@thief
+CTY_Main_A deal_3 Compendium_Wererat -113 22 795 faces=deal_1 lurks=COMPENDIUM_WERERAT_FENCE_MASK called=@thief

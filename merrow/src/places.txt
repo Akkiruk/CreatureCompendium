@@ -1,0 +1,5 @@
+[merrow] Merrow
+# on the bank under Wyrm's Rock, by the buried chest
+BGO_Main_A bank_1 Compendium_Merrow -77 0 205
+BGO_Main_A bank_2 Compendium_Merrow -76 -0.2 209 faces=bank_1
+BGO_Main_A bank_3 Compendium_Merrow -80 0.1 200

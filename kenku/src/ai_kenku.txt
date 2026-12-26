@@ -1,0 +1,5 @@
+USING rogue_smart
+
+// in and out again, never where everybody can reach it
+MULTIPLIER_FALLBACK_ENEMIES_NEARBY					-0.05
+MULTIPLIER_TARGET_HEALTH_BIAS					0.10

@@ -1,0 +1,6 @@
+[kenku] Kenku
+# down at the water under the South Span bridge, Rivington
+BGO_Main_A bridge_1 Compendium_Kenku -6 0.5 90
+BGO_Main_A bridge_2 Compendium_Kenku -10 0.5 91 faces=bridge_1
+BGO_Main_A bridge_3 Compendium_Kenku -4 0.6 94 faces=bridge_1
+BGO_Main_A bridge_4 Compendium_Kenku -19 0.7 88

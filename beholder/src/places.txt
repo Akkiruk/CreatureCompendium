@@ -1,0 +1,3 @@
+[beholder] Beholder
+# in the catacombs behind the Hhune mausoleum, the sunken hall on the west side
+CTY_Main_A catacombs Compendium_Beholder 1148 -2.1 890

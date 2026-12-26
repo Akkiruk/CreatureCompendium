@@ -1,0 +1,4 @@
+new equipment "EQP_Compendium_Wererat"
+add initialweaponset "Melee"
+add equipmentgroup
+add equipment entry "WPN_Shortsword"

@@ -1,0 +1,3 @@
+[beholder_dark] Dark beholder
+# the cave behind the prison under Wyrm's Rock, a rock too many next to the chest. The way down to the dragon gate runs past it
+BGO_Main_A nook Compendium_Beholder_Dark 16 12.1 -744 lurks=COMPENDIUM_BEHOLDER_DARK_POSE called=@rock

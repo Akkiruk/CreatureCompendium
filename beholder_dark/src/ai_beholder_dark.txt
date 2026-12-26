@@ -1,0 +1,5 @@
+USING beholder
+
+// pulls people in and bites, so it doesn't mind them close by
+MULTIPLIER_CONTROL_ENEMY_POS					1.20
+MULTIPLIER_KILL_ENEMY							1.30

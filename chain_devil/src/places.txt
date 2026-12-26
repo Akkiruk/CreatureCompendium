@@ -1,0 +1,3 @@
+[chain_devil] Chain devil
+# in the cellar under the Devil's Fee
+CTY_Main_A cellar Compendium_Chain_Devil 395.5 1.8 771

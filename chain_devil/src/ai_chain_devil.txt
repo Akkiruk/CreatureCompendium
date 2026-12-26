@@ -1,0 +1,5 @@
+USING melee
+
+// ties one of them down, then works through the rest
+MULTIPLIER_CONTROL_ENEMY_POS					1.30
+MULTIPLIER_TARGET_INCAPACITATED					1.30

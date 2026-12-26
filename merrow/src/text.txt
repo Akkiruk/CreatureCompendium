@@ -1,0 +1,13 @@
+merrow = Merrow
+wet = At Home in the Wet
+wet_text = Moves 3 m further while it is Wet or stands in water, and takes no harm from being Wet.
+rend = Rend
+rend_text = Claws at a target with both hands.
+bite = Bite
+bite_text = Bites a target.
+harpoon = Harpoon
+harpoon_text = Throws its harpoon at a target up to 12 m away. If it sticks, the target gets reeled in.
+sweep = Tail Sweep
+sweep_text = Swings its tail at everyone in front of it. Can knock them Prone.
+pound = Pound
+pound_text = Beats a target that is lying down.

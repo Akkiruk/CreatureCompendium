@@ -1,0 +1,6 @@
+new equipment "EQP_Compendium_Medusa"
+add initialweaponset "Melee"
+add equipmentgroup
+add equipment entry "WPN_Shortsword"
+add equipmentgroup
+add equipment entry "WPN_Longbow"

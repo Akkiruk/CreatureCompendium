@@ -1,0 +1,3 @@
+[aboleth] Aboleth
+# in the deep water of the drain in front of the Murder Tribunal
+CTY_Main_A drain Compendium_Aboleth -1322 -0.9 539

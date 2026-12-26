@@ -1,0 +1,3 @@
+[medusa] Medusa
+# in a locked up cellar in the Lower City with a tripwire in the doorway and a safe key on the table
+CTY_Main_A cellar Compendium_Medusa 974 1.8 1215

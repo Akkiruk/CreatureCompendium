@@ -1,0 +1,6 @@
+new treasuretable "Compendium_Otyugh"
+CanMerge 1
+new subtable "1,1"
+object category "T_Gold_Pocket_Wealthy",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "T_Valuables_Gems",1,0,0,0,0,0,0,0

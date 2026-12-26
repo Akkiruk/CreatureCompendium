@@ -1,0 +1,5 @@
+USING melee_magic_smart
+
+// never fights fair: turns them on each other and only steps in when it suits him
+MULTIPLIER_CONTROL_ENEMY_POS					1.40
+MULTIPLIER_TARGET_HEALTH_BIAS					0.10

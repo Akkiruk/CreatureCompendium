@@ -1,0 +1,15 @@
+beholder_dark = Dark Beholder
+rock = Rock
+hunts = Hunts in the Dark
+hunts_text = Fires two eye rays every turn on top of everything else, and three once it is below half its hit points. Anyone near it who stands in the dark has Disadvantage on saving throws. Bring a light.
+central = The Big Eye
+central_text = Nobody can cast spells in front of its big eye, and light spells go out there. Its own rays don't work there either.
+watched = Watched in the Dark
+watched_text = Has Disadvantage on saving throws while standing in the dark. Step into the light, or make some.
+antimagic_text = Opens its big eye. Nobody in front of it can cast spells until the end of their next turn, concentration breaks and light spells on them go out. Its eye rays can't reach them there.
+reel = Reel In
+reel_text = Drags a target up to 12 m towards its mouth.
+bite = Bite
+bite_text = Wraps its tongue around a target and bites. The wound keeps bleeding.
+lights__out = Lights Out
+lights__out_text = Shuts all its eyes and fills the air around it with magical darkness.

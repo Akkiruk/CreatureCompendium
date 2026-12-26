@@ -1,0 +1,5 @@
+USING melee_smart
+
+// looks first, then goes for whoever can't get away any more
+MULTIPLIER_CONTROL_ENEMY_POS					1.30
+MULTIPLIER_TARGET_INCAPACITATED					0.80

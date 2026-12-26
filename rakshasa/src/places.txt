@@ -1,0 +1,3 @@
+[rakshasa] Rakshasa
+# showing off the weapons in the cellar under the Lodge
+CTY_Main_A lodge Compendium_Rakshasa -2344 2.4 826 has=COMPENDIUM_RAKSHASA_HOSTING lurks=COMPENDIUM_RAKSHASA_MASK called=@host

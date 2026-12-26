@@ -1,0 +1,5 @@
+[yuan_ti] Yuan-ti
+# in the Undercity ruins before the Temple of Bhaal
+CTY_Main_A ruins_1 Compendium_Yuan_Ti -94 -17.6 1050
+CTY_Main_A ruins_2 Compendium_Yuan_Ti -92 -17.3 1055 faces=ruins_1
+CTY_Main_A ruins_3 Compendium_Yuan_Ti -95 -17.5 1056 faces=ruins_1

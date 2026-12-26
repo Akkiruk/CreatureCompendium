@@ -1,0 +1,12 @@
+new treasuretable "Compendium_Beholder"
+CanMerge 1
+new subtable "1,1"
+object category "T_Gold_Stash_Wealthy",1,0,0,0,0,0,0,0
+new subtable "3,1"
+object category "T_Valuables_Gems",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "T_Exploration_Major_Scroll",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "T_Exploration_Major_Potions",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "I_ALCH_Ingredient_Loot_BeholderEye",1,0,0,0,0,0,0,0

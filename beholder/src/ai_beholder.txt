@@ -1,0 +1,4 @@
+USING beholder
+
+// keeps its distance and looks at everybody at once
+MULTIPLIER_CONTROL_ENEMY_POS					1.20

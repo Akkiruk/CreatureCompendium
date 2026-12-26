@@ -1,0 +1,3 @@
+[otyugh] Otyugh
+# next to the Guild's locked chest in the sewers, below the hideout of the Knights of the Shield
+CTY_Main_A chest Compendium_Otyugh 22 22.2 802 lurks=COMPENDIUM_OTYUGH_POSE called=@heap

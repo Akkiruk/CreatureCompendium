@@ -1,0 +1,5 @@
+USING melee_large
+
+// hangs on to the one it has
+MULTIPLIER_TARGET_INCAPACITATED					1.50
+MULTIPLIER_CONTROL_ENEMY_POS					1.20

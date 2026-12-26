@@ -1,0 +1,5 @@
+USING melee_smart
+
+// takes its time: holds one still while the others go to work
+MULTIPLIER_CONTROL_ENEMY_POS					1.20
+MULTIPLIER_ENDPOS_ALLIES_NEARBY					0.05

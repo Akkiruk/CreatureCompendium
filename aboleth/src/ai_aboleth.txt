@@ -1,0 +1,5 @@
+USING melee_magic_smart
+
+// takes one of them over first, then drowns the rest in tentacles
+MULTIPLIER_CONTROL_ENEMY_POS					1.40
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY					0.08

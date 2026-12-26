@@ -1,0 +1,6 @@
+new equipment "EQP_Compendium_Kenku"
+add initialweaponset "Melee"
+add equipmentgroup
+add equipment entry "WPN_Dagger"
+add equipmentgroup
+add equipment entry "WPN_Shortbow"
