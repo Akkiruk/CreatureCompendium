@@ -1,0 +1,17 @@
+carrion_crawler = Carrion Crawler
+nose = Smells the Dead
+nose_text = Smells you before it sees you. Being invisible doesn't help, and it can't be surprised.
+feelers = Numbing Feelers
+feelers_text = The first sting makes you sick. Get stung again while you are Poisoned and you can't move at all.
+numb = Numb All Over
+numb_text = Can't move, act or react. Attacks against them have Advantage. Shakes it off with a Constitution saving throw at the end of their turn.
+lash = Stinging Lash
+lash_text = Lashes at a target with its feelers. Can Poison the target. If the target already is Poisoned, it can go numb.
+flurry = All Feelers at Once
+flurry_text = Lashes at everyone in front of it with every feeler it has. Those who are hit can be Poisoned.
+bite = Take a Bite
+bite_text = Bites a target that can't defend itself.
+spit = Numbing Spit
+spit_text = Spits poison at a target that is out of reach.
+eat = Clean Up
+eat_text = Eats part of a body and regains hit points.

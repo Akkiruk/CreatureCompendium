@@ -1,0 +1,4 @@
+[carrion_crawler] Carrion crawlers
+# in the room behind the sliding wall of the morgue, House of Healing. There's a burned body in it
+SCL_Main_A morgue_1 Compendium_Carrion_Crawler 89 27.5 -1005
+SCL_Main_A morgue_2 Compendium_Carrion_Crawler 85.2 27.5 -1003.8 faces=morgue_1

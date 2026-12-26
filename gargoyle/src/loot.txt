@@ -1,0 +1,4 @@
+new treasuretable "Compendium_Gargoyle"
+CanMerge 1
+new subtable "0,2;1,1"
+object category "T_Valuables_Gems",1,0,0,0,0,0,0,0

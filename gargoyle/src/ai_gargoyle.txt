@@ -1,0 +1,5 @@
+USING melee
+
+// drops on the soft ones at the back
+MULTIPLIER_TARGET_HEALTH_BIAS					0.20
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY					0.08

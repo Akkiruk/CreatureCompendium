@@ -1,0 +1,4 @@
+[gibbering_mouther] Gibbering mouthers
+# in the corpse pit under the oubliette, on the way into the mind flayer colony
+SCL_Main_A pit_1 Compendium_Gibbering_Mouther 644 23.5 -101 lurks=COMPENDIUM_GIBBERING_MOUTHER_POSE called=@puddle
+SCL_Main_A pit_2 Compendium_Gibbering_Mouther 621 23.8 -93 lurks=COMPENDIUM_GIBBERING_MOUTHER_POSE called=@puddle

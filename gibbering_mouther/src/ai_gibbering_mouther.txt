@@ -1,0 +1,6 @@
+USING melee_large
+
+// crawls into the middle of them and stays there
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY					0.10
+MULTIPLIER_ENDPOS_FLANKED					0.00
+MULTIPLIER_TARGET_INCAPACITATED					1.50

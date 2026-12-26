@@ -1,0 +1,5 @@
+USING melee_smart
+
+// an officer: keeps his men in front and pulls down whoever looks weakest
+MULTIPLIER_TARGET_HEALTH_BIAS					0.15
+MULTIPLIER_ENDPOS_ALLIES_NEARBY					0.05

@@ -1,0 +1,3 @@
+[vrock] Vrock
+# by the buried chest in the woods east of Last Light, just outside the moon shield
+SCL_Main_A woods Compendium_Vrock 20 21.6 164

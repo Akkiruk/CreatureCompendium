@@ -1,0 +1,6 @@
+USING melee
+
+// lands in the middle, screams, then goes for the purse
+MULTIPLIER_TARGET_PREFERRED					1.60
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY					0.08
+MULTIPLIER_CONTROL_ENEMY_POS					1.20

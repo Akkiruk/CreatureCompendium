@@ -1,0 +1,5 @@
+[gargoyle] Gargoyles
+# among the tombstones in the Thorm mausoleum. Nobody else is in there
+SCL_Main_A tomb_1 Compendium_Gargoyle -276.6 -31.2 -884 lurks=COMPENDIUM_GARGOYLE_POSE called=@statue
+SCL_Main_A tomb_2 Compendium_Gargoyle -283.4 -31 -883.2 lurks=COMPENDIUM_GARGOYLE_POSE called=@statue
+SCL_Main_A tomb_3 Compendium_Gargoyle -278.8 -30.5 -877.2 lurks=COMPENDIUM_GARGOYLE_POSE called=@statue

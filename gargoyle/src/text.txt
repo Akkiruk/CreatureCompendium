@@ -1,0 +1,15 @@
+gargoyle = Gargoyle
+statue = Stone Statue
+statue_text = Looks exactly like a statue while it sits still.
+hide = Made of Stone
+hide_text = Blades and arrows only chip it. Use something blunt.
+mending = Back to Stone
+mending_text = Takes half damage from everything until its next turn.
+rend = Rend
+rend_text = Claws at a target twice.
+bite = Stone Bite
+bite_text = Bites a target.
+drop = Drop
+drop_text = Flies up and lets itself fall. Everyone it lands next to can be knocked Prone.
+mend = Mend
+mend_text = Turns to solid stone for a moment and closes its cracks.

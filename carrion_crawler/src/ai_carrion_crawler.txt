@@ -1,0 +1,5 @@
+USING melee
+
+// makes them sick, then numb, then takes its time
+MULTIPLIER_TARGET_INCAPACITATED					1.70
+MULTIPLIER_CONTROL_ENEMY_POS					1.30

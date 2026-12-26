@@ -1,0 +1,6 @@
+new equipment "EQP_Compendium_Wight"
+add initialweaponset "Melee"
+add equipmentgroup
+add equipment entry "WPN_Longsword"
+add equipmentgroup
+add equipment entry "WPN_Longbow"
