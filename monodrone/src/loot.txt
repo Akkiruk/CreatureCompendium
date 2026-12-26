@@ -1,0 +1,4 @@
+new treasuretable "Compendium_Monodrone"
+CanMerge 1
+new subtable "1,1"
+object category "T_Gold_Pocket_Poor",1,0,0,0,0,0,0,0

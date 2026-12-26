@@ -1,0 +1,17 @@
+basilisk = Basilisk
+eyes = Eyes of Stone
+eyes_text = Its gaze works on anyone who looks at it. Turn your back on it, or blind it, and it can't turn you to stone.
+stone = Eats Stone
+stone_text = Regains hit points when it bites a creature that is turning to stone.
+stiff = Turning to Stone
+stiff_text = Moves at half speed and has Disadvantage on Dexterity saving throws. Turns to stone for a while if the gaze catches them again.
+bite = Venomous Bite
+bite_text = Bites a target with poisonous teeth. Heals the basilisk if the target is turning to stone.
+gnaw = Gnaw
+gnaw_text = Chews on a creature that has turned to stone, or is about to.
+gaze = Petrifying Gaze
+gaze_text = Stares at everyone in front of it. Those who look back go stiff, and those who already were turn to stone.
+glance = Sidelong Glance
+glance_text = Catches the eye of one creature, who starts turning to stone.
+sweep = Tail Sweep
+sweep_text = Swings its tail round and can knock everyone close by Prone.

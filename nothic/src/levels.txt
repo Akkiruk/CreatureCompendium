@@ -1,0 +1,2 @@
+CompendiumNothicClaw 1d6 8:2d6
+CompendiumNothicGaze 3d6 8:5d6

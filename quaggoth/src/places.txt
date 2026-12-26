@@ -1,0 +1,4 @@
+[quaggoth] Quaggoths
+# in the gnomes' empty dig above the beach, on the way up to the hag's back door, Underdark
+WLD_Main_A dig_1 Compendium_Quaggoth 28 7.7 -229
+WLD_Main_A dig_2 Compendium_Quaggoth 31 7.7 -225

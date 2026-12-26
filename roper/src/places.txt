@@ -1,0 +1,3 @@
+[roper] Roper
+# one more stalagmite in the ring around the heavy chest, Underdark
+WLD_Main_A bait Compendium_Roper 84.5 27 -207 lurks=COMPENDIUM_ROPER_POSE called=@stalagmite

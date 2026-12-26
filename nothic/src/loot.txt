@@ -1,0 +1,10 @@
+new treasuretable "Compendium_Nothic"
+CanMerge 1
+new subtable "1,1"
+object category "I_ALCH_Ingredient_Loot_Nothic",1,0,0,0,0,0,0,0
+new subtable "0,1;1,1"
+object category "T_Exploration_Minor_Scroll",1,0,0,0,0,0,0,0
+new subtable "0,2;1,1"
+object category "T_Valuables_Gems",1,0,0,0,0,0,0,0
+new subtable "1,1"
+object category "T_Gold_Pocket_Modest",1,0,0,0,0,0,0,0

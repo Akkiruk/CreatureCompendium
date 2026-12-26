@@ -1,0 +1,5 @@
+USING melee
+
+// does things in order: stands next to the others and finishes what it started
+MULTIPLIER_ENDPOS_ALLIES_NEARBY					0.10
+MULTIPLIER_TARGET_HEALTH_BIAS					0.20

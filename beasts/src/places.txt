@@ -1,0 +1,17 @@
+[panther] Panther
+# over the dead animal in the bushes, off the road up to Rosymorn. The nave is all blocked floor, nobody can get to it there
+CRE_Main_A kill Compendium_Panther -11.75 19.7 -27.25
+[polar_bear] Polar bear
+# on the path at the top of the craggy climb, near the broken cable car. The far end of the pass has ghouls and Elminster
+CRE_Main_A den Compendium_PolarBear -68 47 -72
+[badger] Giant badger
+# under the bridge, on the other side from the owlbear cave
+WLD_Main_A bridge Compendium_Badger 117 15.1 392
+[raven] Dire ravens
+# on the cliff over the goblin camp, by the buried chest
+WLD_Main_A cliff_1 Compendium_DireRaven -44 23.4 401
+WLD_Main_A cliff_2 Compendium_DireRaven -47 23.4 405
+WLD_Main_A cliff_3 Compendium_DireRaven -43 23.4 405
+[sabretooth] Sabre-toothed panther
+# next to the dead camper in the Chult jungle, up the vines
+BGO_Main_A camp Compendium_Sabretooth -1563 18.6 -1521 has=SLEEPING,COMPENDIUM_SABRE_NAP

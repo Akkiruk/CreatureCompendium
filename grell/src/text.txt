@@ -1,0 +1,13 @@
+grell = Grell
+flurry = Tentacle Flurry
+flurry_text = Strikes the target three times. Each strike has its own attack roll. The barbs can leave the target numb.
+numb = Numb
+numb_text = Half its movement speed is gone and it has Disadvantage on Dexterity saving throws. If a grell stings it now, it can be paralysed.
+sting = Barbed Sting
+sting_text = Stings a target and leaves it numb. A target that is already numb gets paralysed instead.
+bite = Beak
+bite_text = Bites into a target that is numb or paralysed.
+screech = Screech
+screech_text = Frightens everyone close by who hears it.
+sense = No Eyes
+sense_text = Feels its surroundings instead of seeing them. It can't be blinded, and notices invisible creatures close by.

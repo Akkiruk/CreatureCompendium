@@ -1,0 +1,10 @@
+# [id] what the switch in the settings says. Then: level, spot, template, x y z, and what else goes for it
+[nothic] Nothics
+# the hidden basement of the Arcane Tower, round the lift. Extra Encounters has myconids in the garden outside
+WLD_Main_A basement_1 Compendium_Nothic -43.2 12 -290.8
+WLD_Main_A basement_2 Compendium_Nothic -34 12 -289 faces=basement_1
+WLD_Main_A basement_3 Compendium_Nothic -48 12.2 -281 faces=basement_1
+# the vault room under Sorcerous Sundries with two chests and nothing any quest wants
+CTY_Main_A vault_1 Compendium_Nothic_Old 326 0.2 993
+CTY_Main_A vault_2 Compendium_Nothic_Old 325 0.2 1001 faces=vault_1
+CTY_Main_A vault_3 Compendium_Nothic_Old 322 0.2 997 faces=vault_2

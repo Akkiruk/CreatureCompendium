@@ -1,0 +1,10 @@
+[flumph] Flumphs
+# a few by each way into the myconid colony, Underdark. They don't mind company. Not closer in on the east side, that's full of exploding mushrooms,
+# and on the west side Extra Encounters has a drow patrol
+WLD_Main_A east_1 Compendium_Flumph_Pink 98.5 33 -151 faction=flumph_1
+WLD_Main_A east_2 Compendium_Flumph_Yellow 101.5 33 -148.5 faction=flumph_1
+WLD_Main_A east_3 Compendium_Flumph_Green 98 32.8 -147 faction=flumph_1 faces=east_1
+WLD_Main_A west_1 Compendium_Flumph_Orange 0 34 -114 faction=flumph_2
+WLD_Main_A west_2 Compendium_Flumph_Pink 3.5 34 -115 faction=flumph_2 faces=west_1
+WLD_Main_A west_3 Compendium_Flumph_Green 1 34 -118.5 faction=flumph_2 faces=west_1
+WLD_Main_A west_4 Compendium_Flumph_Yellow 4 34 -118 faction=flumph_2 faces=west_2

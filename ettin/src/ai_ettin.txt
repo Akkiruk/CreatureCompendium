@@ -1,0 +1,4 @@
+USING melee
+
+// each head has somebody else in mind, so it changes targets a lot
+MULTIPLIER_TARGET_HEALTH_BIAS					0.20

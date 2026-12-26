@@ -1,0 +1,13 @@
+scarecrow = Scarecrow
+still = Just a Scarecrow
+still_text = Passes for an ordinary scarecrow as long as it hangs still.
+behind = When You Look Away
+behind_text = Its claws deal an extra 1d4 Psychic damage to anyone who has their back to it.
+straw = Dry Straw
+straw_text = Catches fire whenever it takes Fire damage.
+claws = Twig Claws
+claws_text = Claws at a target twice. Being touched by it can leave the target Frightened.
+glare = Terrifying Glare
+glare_text = Looks a target in the eye. The target is Frightened and too scared to move a finger.
+grab = Snatch
+grab_text = Grabs somebody who is too scared to run and squeezes.

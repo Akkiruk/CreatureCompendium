@@ -1,0 +1,15 @@
+quaggoth = Quaggoth
+fury = Wounded Fury
+fury_text = Below a third of its hit points it flies into a rage.
+rage = Wounded Fury
+rage_text = Deals an extra 1d6 damage and has Advantage on Attack Rolls. Attacks against it have Advantage too.
+rake = Rake
+rake_text = Claws at a target with both paws.
+pound = Pound Into the Ground
+pound_text = Hammers on a target that is lying down.
+throw = Throw Aside
+throw_text = Grabs a target and throws it across the cave.
+bite = Mad Bite
+bite_text = Bites a target. It only does this in a rage.
+enrage = Enrage
+enrage_text = Has had enough. Hits harder and more often until the fight is over.

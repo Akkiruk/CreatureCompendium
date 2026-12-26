@@ -1,0 +1,5 @@
+[scarecrow] Scarecrows
+# round the goblins' buried war map stash in the meadow south of the Blighted Village
+WLD_Main_A stash_1 Compendium_Scarecrow 74 13.4 342 lurks=COMPENDIUM_SCARECROW_POSE called=@scarecrow
+WLD_Main_A stash_2 Compendium_Scarecrow 69 14.8 345 lurks=COMPENDIUM_SCARECROW_POSE called=@scarecrow
+WLD_Main_A stash_3 Compendium_Scarecrow 72 12.9 337 lurks=COMPENDIUM_SCARECROW_POSE called=@scarecrow

@@ -1,0 +1,5 @@
+USING melee
+
+// blinds the crowd first, then holds on to one of them
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY				0.10
+MULTIPLIER_TARGET_INCAPACITATED					1.30

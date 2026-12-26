@@ -1,0 +1,4 @@
+USING melee
+
+// it knows it gets up again, so it just walks in
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY					0.08

@@ -1,0 +1,3 @@
+[umber_hulk] Umber hulk
+# under the broken floor above the lava, on the way to the Adamantine Forge
+WLD_Main_A forge Compendium_Umber_Hulk -604.2 18.7 283.2 lurks=COMPENDIUM_UMBER_HULK_POSE called=@rocks

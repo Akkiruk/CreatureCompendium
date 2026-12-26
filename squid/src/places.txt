@@ -1,0 +1,5 @@
+[squid] Vampire squid
+# washed up at the waterline of the camp beach in the Underdark
+WLD_Main_A beach Compendium_Squid_Beached 9 -0.4 -213 dead
+# in the hidden cave behind the lever under Bonecloak's Apothecary, with the other things from the Underdark
+CTY_Main_A cave Compendium_Squid 1413.2 -4.6 849.8

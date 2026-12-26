@@ -1,0 +1,4 @@
+USING melee
+
+// the one with the most metal on them, whoever that is
+MULTIPLIER_TARGET_PREFERRED					2.50

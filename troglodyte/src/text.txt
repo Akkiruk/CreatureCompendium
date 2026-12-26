@@ -1,0 +1,13 @@
+troglodyte = Troglodyte
+skin = Cave Skin
+skin_text = Its skin takes on the colour of the rock behind it. Has Advantage on Stealth checks.
+called = Heard the Call
+called_text = Has Advantage on Attack Rolls.
+frenzy = Claw, Claw, Bite
+frenzy_text = Claws at a target twice and bites it.
+bite = Hungry Bite
+bite_text = Bites a target that is Poisoned, Prone or can't move.
+stench = Stench
+stench_text = Lets out a smell that turns the stomach of everyone close by. They can be Poisoned.
+call = Pack Call
+call_text = Calls the pack. Troglodytes close by have Advantage on their next attacks.

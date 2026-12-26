@@ -1,0 +1,4 @@
+USING melee
+
+// they come in from all sides and hop away from trouble
+MULTIPLIER_ENDPOS_FLANKED					0.15

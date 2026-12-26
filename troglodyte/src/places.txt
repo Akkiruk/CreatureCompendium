@@ -1,0 +1,6 @@
+[troglodyte] Troglodytes
+# in the back of the kuo-toa cave by the water, Festering Cove
+WLD_Main_A cove_1 Compendium_Troglodyte -404 0.5 254
+WLD_Main_A cove_2 Compendium_Troglodyte -400 -0.2 250 faces=cove_1
+WLD_Main_A cove_3 Compendium_Troglodyte -408 0 251 faces=cove_1
+WLD_Main_A cove_4 Compendium_Troglodyte -403 -0.4 246

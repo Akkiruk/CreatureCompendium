@@ -1,0 +1,8 @@
+USING rogue
+
+// goes after whoever carries the most magic, Nothic.lua marks them
+MULTIPLIER_TARGET_PREFERRED						2.50
+
+// all nerves, doesn't like standing in the middle of everyone
+MULTIPLIER_ENDPOS_FLANKED						0.05
+MULTIPLIER_FALLBACK_ENEMIES_NEARBY				0.05

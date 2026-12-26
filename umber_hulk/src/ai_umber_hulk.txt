@@ -1,0 +1,5 @@
+USING melee
+
+// confuses them first, then crushes the one who holds still
+MULTIPLIER_TARGET_INCAPACITATED					1.70
+MULTIPLIER_CONTROL_ENEMY_POS					1.30

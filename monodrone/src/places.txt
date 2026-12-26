@@ -1,0 +1,6 @@
+[monodrone] Monodrones
+# around the dead machine in the arcane tower, they were told to guard it
+WLD_Main_A 1 Compendium_Monodrone -33.75 1.5 -286.75 faction=monodrone
+WLD_Main_A 2 Compendium_Monodrone -30.75 1.5 -286.75 faction=monodrone
+WLD_Main_A 3 Compendium_Monodrone -30.75 1.5 -283.75 faction=monodrone
+WLD_Main_A 4 Compendium_Monodrone -33.75 1.5 -283.75 faction=monodrone

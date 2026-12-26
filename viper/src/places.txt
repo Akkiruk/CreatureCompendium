@@ -1,0 +1,3 @@
+[viper] Viper
+# in the sand by the camp where the redcaps killed the travellers, Sunlit Wetlands
+WLD_Main_A camp Compendium_Viper 85.5 0.6 273.5

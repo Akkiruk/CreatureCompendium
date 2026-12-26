@@ -1,0 +1,3 @@
+[troll] Troll
+# by the ferry sign in the mountain pass, under the cable car
+CRE_Main_A sign Compendium_Troll -50 55.2 -93

@@ -1,0 +1,15 @@
+squid = Vampire Squid
+beached = Beached Vampire Squid
+deep = From the Deep
+deep_text = Has never seen daylight. Takes 3 extra Radiant damage every time it's hit with some, and it can't be Blinded.
+wrapped = Wrapped in Its Cloak
+wrapped_text = Can't move, and has Disadvantage on Attack Rolls and Dexterity Saving Throws.
+insideout = Turn Inside Out
+insideout_text = Pulls its cloak up over its head, spines on the outside, until its next turn.
+insideout_status = Has 2 more Armour Class and can't move. Anyone who hits it up close takes 1d8 Piercing damage from its spines.
+spines = Spines
+spines_text = Anyone who hits it up close takes 1d8 Piercing damage.
+grab = Cloaked Embrace
+grab_text = Folds its cloak around a target, bites, and drinks. It regains 1d8 hit points, and the target may stay wrapped up.
+glow = Cold Light
+glow_text = Shuts its cloak, then throws it open. The light burns and blinds everyone close to it.

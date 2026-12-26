@@ -1,0 +1,4 @@
+[grell] Grells
+# the big empty nest with the cracked eggs under the sussur tree, Underdark
+WLD_Main_A nest_1 Compendium_Grell 48.2 41.5 -150.2
+WLD_Main_A nest_2 Compendium_Grell 52 41.5 -147 faces=nest_1

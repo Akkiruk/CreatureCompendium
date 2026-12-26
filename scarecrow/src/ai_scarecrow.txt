@@ -1,0 +1,5 @@
+USING melee
+
+// goes for whoever is already scared stiff
+MULTIPLIER_TARGET_INCAPACITATED					1.50
+MULTIPLIER_ENDPOS_FLANKED					0.15

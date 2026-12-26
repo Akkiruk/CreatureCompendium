@@ -1,0 +1,6 @@
+USING melee
+
+// all of them on the same one, the weakest first
+MULTIPLIER_TARGET_HEALTH_BIAS					0.20
+MULTIPLIER_TARGET_INCAPACITATED					1.40
+MULTIPLIER_ENDPOS_ALLIES_NEARBY					0.05

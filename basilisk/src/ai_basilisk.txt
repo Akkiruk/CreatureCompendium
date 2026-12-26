@@ -1,0 +1,5 @@
+USING melee
+
+// stares first, then eats what holds still
+MULTIPLIER_TARGET_INCAPACITATED					1.70
+MULTIPLIER_CONTROL_ENEMY_POS					1.20

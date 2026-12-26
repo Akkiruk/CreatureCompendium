@@ -1,0 +1,7 @@
+flumph = Flumph
+lash = Tendrils
+lash_text = Slaps the target with a few tendrils. The little spikes underneath are acidic.
+spray = Stench Spray
+spray_text = Sprays a cone of something foul. Whoever doesn't hold up is too busy gagging to take a bonus action on their next turn.
+stench = Gagging
+stench_text = Smells so bad it can't take bonus actions.

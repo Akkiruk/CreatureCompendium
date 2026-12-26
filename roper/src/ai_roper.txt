@@ -1,0 +1,5 @@
+USING melee
+
+// it hardly walks, so whatever brings people closer or keeps them there is worth more
+MULTIPLIER_CONTROL_ENEMY_POS					1.50
+MULTIPLIER_ENDPOS_ENEMIES_NEARBY				0.10

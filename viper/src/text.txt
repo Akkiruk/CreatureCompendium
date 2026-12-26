@@ -1,0 +1,2 @@
+viper_bite = Viper Bite
+viper_bite_text = Bites a target. A target that can't shake off the venom takes poison damage and can be poisoned for a while.

@@ -1,0 +1,17 @@
+troll = Troll
+flesh = Troll Flesh
+flesh_text = Regains 10 hit points at the start of its turn, and gets up again the first time it dies. Fire and acid stop both.
+nose = Keen Smell
+nose_text = Has Advantage on Perception checks.
+regrowing = Regeneration
+regrowing_text = Regains 10 hit points at the start of its turn. Not if it took Fire or Acid damage since its last one.
+down = Not Dead Yet
+down_text = Gets up again on its next turn, unless it takes Fire or Acid damage first. Nothing else hurts it now.
+rend = Rend
+rend_text = Tears at a target with both claws.
+bite = Troll Bite
+bite_text = Bites a target.
+slam = Both Fists
+slam_text = Brings both fists down in front of it. Can knock targets Prone.
+eat = Snack
+eat_text = Takes a few bites out of a body and regains hit points.

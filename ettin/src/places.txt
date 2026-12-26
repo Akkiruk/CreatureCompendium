@@ -1,0 +1,3 @@
+[ettin] Ettin
+# on the rise west of where you come into the mountain pass. You can see it from the road and walk past
+CRE_Main_A rise Compendium_Ettin -80 67.4 -180

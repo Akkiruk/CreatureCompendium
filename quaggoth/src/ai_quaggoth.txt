@@ -1,0 +1,4 @@
+USING melee
+
+// goes for whoever hurt it and keeps on hitting the one on the ground
+MULTIPLIER_TARGET_INCAPACITATED					1.60

@@ -1,0 +1,4 @@
+[rust_monster] Rust monsters
+# at the pile of rusty weapons in Grymforge
+WLD_Main_A pile_1 Compendium_Rust_Monster -643 22.5 463
+WLD_Main_A pile_2 Compendium_Rust_Monster -646 22.6 459 faces=pile_1

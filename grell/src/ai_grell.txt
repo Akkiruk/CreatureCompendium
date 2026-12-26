@@ -1,0 +1,5 @@
+USING melee
+
+// numbs somebody first, then keeps at that one
+MULTIPLIER_TARGET_INCAPACITATED					1.50
+MULTIPLIER_CONTROL_ENEMY_POS					1.30
