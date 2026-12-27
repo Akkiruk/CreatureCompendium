@@ -7,6 +7,7 @@ Every creature brings its own things, so chats don't get in each other's way: v1
   equipment.txt    what it carries, lists for Equipment= in its template
   places.txt  [id] name of its switch in the settings, then: level spot template x y z [faces=spot] [has=STATUS] [dead]
               [faction=word] a neutral group of its own, everyone with the same word sticks together   [lurks=POSE_STATUS called=@key] looks like something else until you're close. A _MASK status goes the same way
+              [mmm=x,y,z] stands there instead when Many More Monsters is in, for spots right next to somebody of theirs
 In stats.txt "@moves:Bite" is what ingame.py called Bite, "@effect:Name" an effect from there. In code.lua "@key" is a line to say, from gamefiles barks(). Talk.lua has Talk, Say and Near for it.
 src/ here is what they share"""
 import os, re, json, glob, shutil, struct, subprocess, sys
@@ -64,9 +65,9 @@ for name in who:
             level, spot, body, x, y, z, *more = line.split(); d = dict(name=f'{group}_{spot}', creature=group, level=level, what=bodies[body], x=float(x), y=float(y), z=float(z))
             for m in more:
                 k, _, v = m.partition('=')
-                if k not in ('faces', 'has', 'faction', 'dead', 'lurks', 'called'): sys.exit(f'{name}: what is {m} in places.txt?')
+                if k not in ('faces', 'has', 'faction', 'dead', 'lurks', 'called', 'mmm'): sys.exit(f'{name}: what is {m} in places.txt?')
                 if k == 'faction' and v not in sides: sides.append(v)
-                d[k] = g.uid('faction', v) if k == 'faction' else handle(v[1:]) if k == 'called' else f'{group}_{v}' if k == 'faces' else v.split(',') if k == 'has' else True if k == 'dead' else v
+                d[k] = g.uid('faction', v) if k == 'faction' else handle(v[1:]) if k == 'called' else f'{group}_{v}' if k == 'faces' else v.split(',') if k == 'has' else True if k == 'dead' else dict(zip('xyz', map(float, v.split(',')))) if k == 'mmm' else v
             spots.append(d)
     for k, v in mine.items():
         if k in used: text['h' + g.uid('text', name, k).replace('-', 'g')] = v
@@ -85,6 +86,7 @@ if sides:       # neutral to everybody, friends with each other. The game's own 
 box = lambda key, name, words: dict(Id=key, Name=name, Type='checkbox', Default=True, Description=words)
 write(f'{MODS}/MCM_blueprint.json', json.dumps(dict(SchemaVersion=1, ModName='Creature Compendium', Optional=True, Tabs=[dict(TabId='creatures', TabName='Creatures', Settings=[
     box('place_creatures', 'Put the creatures in the world', 'New creatures show up in places that fit them, the next time you load a save or enter an area. Turning this off stops new ones from showing up. The ones already in your save stay where they are.'),
+    box('give_xp', 'Creatures give XP', 'Turn this off if you get enough XP already. Works right away, also for the ones that are already in your save.'),
     *(box('place_' + k, say, f'Turn this off if you do not want to run into any. The ones already in your save stay where they are.') for k, say in sorted(switches, key=lambda s: s[1]))])]), indent=4))
 
 # spells and statuses that don't exist, and Lua that doesn't load

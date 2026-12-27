@@ -1,7 +1,8 @@
 [wight] Wight
 # between the graves in Reithwin, on the lower terrace
-SCL_Main_A grave_1 Compendium_Wight -145 29.1 62
-SCL_Main_A grave_2 Compendium_Wight_Zombie -147 29 59 faces=grave_1
-SCL_Main_A grave_3 Compendium_Wight_Zombie -141 29.1 61 faces=grave_1
-SCL_Main_A grave_4 Compendium_Wight_Zombie -143 29.3 55
-SCL_Main_A grave_5 Compendium_Wight_Zombie -148 29.2 55
+# Balthazar shows up here in Many More Monsters, then they stand on the roots by the gate
+SCL_Main_A grave_1 Compendium_Wight -145 29.1 62 mmm=-131,27.9,56
+SCL_Main_A grave_2 Compendium_Wight_Zombie -147 29 59 faces=grave_1 mmm=-134,27.6,58
+SCL_Main_A grave_3 Compendium_Wight_Zombie -141 29.1 61 faces=grave_1 mmm=-128,27.6,52
+SCL_Main_A grave_4 Compendium_Wight_Zombie -143 29.3 55 mmm=-134,27.6,61
+SCL_Main_A grave_5 Compendium_Wight_Zombie -148 29.2 55 mmm=-125,27.5,51

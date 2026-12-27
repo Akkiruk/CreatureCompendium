@@ -6,12 +6,14 @@ CRE_Main_A kill Compendium_Panther -11.75 19.7 -27.25
 CRE_Main_A den Compendium_PolarBear -68 47 -72
 [badger] Giant badger
 # under the bridge, on the other side from the owlbear cave
-WLD_Main_A bridge Compendium_Badger 117 15.1 392
+# Many More Monsters has a troll under there, then it digs around by the crashed pod
+WLD_Main_A bridge Compendium_Badger 117 15.1 392 mmm=112,16.4,380
 [raven] Dire ravens
 # on the cliff over the goblin camp, by the buried chest
-WLD_Main_A cliff_1 Compendium_DireRaven -44 23.4 401
-WLD_Main_A cliff_2 Compendium_DireRaven -47 23.4 405
-WLD_Main_A cliff_3 Compendium_DireRaven -43 23.4 405
+# their bugbear stands 4 m away, then they pick at the broken wagon down by the road
+WLD_Main_A cliff_1 Compendium_DireRaven -44 23.4 401 mmm=-19.8,23,384.8
+WLD_Main_A cliff_2 Compendium_DireRaven -47 23.4 405 mmm=-23.2,22.9,385.8
+WLD_Main_A cliff_3 Compendium_DireRaven -43 23.4 405 mmm=-23.8,22.9,383.2
 [sabretooth] Sabre-toothed panther
 # next to the dead camper in the Chult jungle, up the vines
 BGO_Main_A camp Compendium_Sabretooth -1563 18.6 -1521 has=SLEEPING,COMPENDIUM_SABRE_NAP
