@@ -1,5 +1,6 @@
 """packs Creature Compendium: python build.py [creature...]  ->  ready/CreatureCompendium.pak, all of them without a word
 python build.py --try only looks for mistakes, with a dry run (kit/dry.py) for the ones that aren't converted yet. Makes no pak
+python build.py --try --released right after a release: from then on nothing in it may lose its id
 Every creature brings its own things, so chats don't get in each other's way: v13/<name>/mod is what its ingame.py wrote, v13/<name>/src is by hand:
   stats.txt   stats, spells, statuses          text.txt    key = words, "@key" in the other files means that text
   loot.txt    treasure tables                  levels.txt  CompendiumClaw 1d6 8:2d6, dice that grow with its level
@@ -13,7 +14,7 @@ src/ here is what they share"""
 import os, re, json, glob, shutil, struct, subprocess, sys
 from xml.sax.saxutils import escape
 sys.path.insert(0, 'kit/engine'); import gamefiles as g
-HERE = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/'); V13 = os.path.dirname(HERE); TRY = '--try' in sys.argv; sys.argv[1:] = [a for a in sys.argv[1:] if a != '--try']; STAGE = HERE + ('/build/try/pak' if TRY else '/build/pak'); OUT = HERE + '/ready/CreatureCompendium.pak'; MODS, PUBLIC = f'{STAGE}/Mods/{g.MOD}', f'{STAGE}/Public/{g.MOD}'
+HERE = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/'); V13 = os.path.dirname(HERE); TRY = '--try' in sys.argv; RELEASED = '--released' in sys.argv; sys.argv[1:] = [a for a in sys.argv[1:] if a not in ('--try', '--released')]; STAGE = HERE + ('/build/try/pak' if TRY else '/build/pak'); OUT = HERE + '/ready/CreatureCompendium.pak'; MODS, PUBLIC = f'{STAGE}/Mods/{g.MOD}', f'{STAGE}/Public/{g.MOD}'
 
 def divine(*args):
     r = subprocess.run([g.DIVINE, '-g', 'bg3', *args], capture_output=True, text=True); said = r.stdout + r.stderr
@@ -126,6 +127,15 @@ if jumps: sys.exit(f'jumps with a reach over 1.5: {jumps}')
 for f in files('.lua'):        # luac here is 5.1, it doesn't know //
     r = subprocess.run(['luac', '-p', '-'], input=read(f).replace('//', '/'), capture_output=True, text=True)
     if r.returncode: sys.exit(f'{f}: {r.stderr}')
+
+# a save only knows a creature by its ids, so what was out once has to stay
+def ids(at):
+    said = '\n'.join(map(read, files('.lsx', at) + files('.txt', at)))
+    return {x for look in (r'id="(?:ID|MapKey|UUID)" type="\w+" value="([0-9a-f-]{36})"', r'new (?:entry|treasuretable|equipment) "(\w+)"', r'\bh[0-9a-f]{8}(?:g[0-9a-f]{4}){3}g[0-9a-f]{12}\b') for x in re.findall(look, said)}
+if not sys.argv[1:]:
+    gone = set(read(HERE + '/released.txt').split()) - ids(STAGE)
+    if gone: sys.exit(f'{len(gone)} ids from the last release are gone, saves with those creatures would break: {sorted(gone)[:12]}')
+    if RELEASED: write(HERE + '/released.txt', '\n'.join(sorted(ids(STAGE))) + '\n')
 
 if TRY: shutil.rmtree(HERE + '/build'); print(len(who), 'creatures,', len(spots), 'spots, no mistakes found'); sys.exit()
 

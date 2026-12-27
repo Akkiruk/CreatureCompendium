@@ -5,11 +5,11 @@ sys.path.insert(0, os.getcwd()); import skeleton as sk
 do = sys.argv[1:] or ['model', 'textures', 'moves']; at = lambda n: tuple(sk.REST[sk.names.index(n), :3, 3])
 bones = g.Bones.of(sk, 1450, dict(Dummy_BodyFX=('Core2', at('Core2')), Dummy_ChestFX=('Core3', at('Core3')), Dummy_StatusFX=('Core3', at('Core3')), Dummy_MouthFX=('Mouth0', at('Mouth0')), Dummy_CastFX=('Mouth0', at('Mouth0')), Dummy_HeadFX=('Core5', at('Core5')),
     Dummy_R_HandFX=('Core4', at('Core4')), Dummy_L_HandFX=('Core4', at('Core4'))))
-he = g.Creature('GIBBERING_MOUTHER', bones, dict(head='Core5')); he.skeleton(); he.dress(do, Body={}, Head={}, Eye={})
+he = g.Creature('GIBBERING_MOUTHER', bones, dict(head='Dummy_HeadFX')); he.skeleton(); he.dress(do, Body={}, Head={}, Eye={}, Slime=dict(rough=.05))
 
 # lots of mouths, so lots of voices: people's, a frog's, a rat's
 wet = lambda t, k='Antic': (f'body:Ooze_{k}', t); talk = lambda *t: [(f'mouth:{who}', s) for who, s in zip(('Thrall_Pain', 'Kobold_Voice_Idle', 'Thrall_Dodge', 'Frog_Idle_Random_Peace_02', 'Meazel_Idle_Random_Peace_02', 'Rat_Idle_Peace_01'), t)]; chew = lambda t: ('mouth:Ettercap_CUST_Eating_Chewing_Loop_01', t)
-c = g.Clips(np.load('game/anims.npz'), {}, bones.whole)
+c = g.Clips(np.load('game/anims.npz'), {}, bones.whole, bones.parents)
 c.usual(['argue', 'chew', 'peer', 'face', 'swallow_eye', 'sink'], dict(spawn='arrive', unhide='arrive', initiative='gibber'), dict(
     Idle=talk(.6, 3.1, 5.6), Argue=talk(.3, 1.1, 2., 2.8, 3.7), Chew=[chew(.6), chew(2.6)], Peer=[wet(.8), *talk(3.)], Face=[wet(.6), ('mouth:Thrall_Attack', 2.6)], Swallow_Eye=[('mouth:Cloaker_Consume', 1.4)], Sink=[wet(.8), *talk(2., 3.2)], Ready=talk(.2, 1.1),
     Walk=[wet(.2)], Run=[wet(.1)], Hide=[wet(.2)], Unhide=[wet(.3), ('mouth:Thrall_Attack', 2.4)], Spawn=[wet(.3), *talk(1.2, 1.9), ('Vocal_Initiative', 2.6)], Initiative=talk(.6, .9, 1.4, 1.9, 2.4), Hit=[('Vocal_Pain', .04), ('mouth:Thrall_Pain', .12)], Hit_Back=[('Vocal_Pain', .04), ('mouth:Thrall_Pain', .2)],

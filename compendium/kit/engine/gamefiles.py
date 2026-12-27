@@ -42,18 +42,23 @@ class Bones:
     """a skeleton of our own, with the extra points the game wants. points: name -> (bone it hangs on, where in mm in sculpt space)"""
     TO_SCULPT = np.array([[-1., 0, 0], [0, 0, -1], [0, 1, 0]])
     FLOOR = dict(Dummy_HitImpactFX=.5, Dummy_Custom_Anim=0, Dummy_FollowPhysics=0, Dummy_Playerlight=1, Dummy_OverheadFX=1)       # share of its height
-    def __init__(self, names, parents, rest, height, points):
-        floor = list(self.FLOOR); self.first = 1 + len(floor); names = [str(n) for n in names]; ix = names.index
-        self.names = ['Dummy_Root', *floor, *names, *points]; self.parents = [-1, *[0] * len(floor), *(self.first + p if p >= 0 else 0 for p in parents), *(self.first + ix(b) for b, _ in points.values())]
-        still = np.tile(np.eye(4), (self.first, 1, 1)); still[1:, 2, 3] = [height * h for h in self.FLOOR.values()]; self.still = still
+    def __init__(self, names, parents, rest, height, points, tall=1, loose=False):
+        """tall: mm in the world for one unit of the sculpt. loose: the points stay with their bone but don't get squashed with it"""
+        floor = list(self.FLOOR); self.first = 1 + len(floor); names = [str(n) for n in names]; ix = names.index; self.TALL = tall
+        self.names = ['Dummy_Root', *floor, *names, *points]; self.parents = [-1, *[0] * len(floor), *(self.first + p if p >= 0 else 0 for p in parents), *(0 if loose else self.first + ix(b) for b, _ in points.values())]
+        still = np.tile(np.eye(4), (self.first, 1, 1)); still[1:, 2, 3] = [height / tall * h for h in self.FLOOR.values()]; self.still = still
         self.hang = []
         for b, at in points.values(): m = np.eye(4); m[:3, 3] = at; self.hang.append((ix(b), np.linalg.inv(rest[ix(b)]) @ m))
         w = self.whole(np.asarray(rest, float)); turn = np.eye(4); turn[:3, :3] = self.TO_SCULPT; self.rest = turn.T @ w @ turn; self.rest[:, :3, 3] /= 1000
     def whole(self, w):
         """our own bones, one frame or many, with the points added"""
-        one = w.ndim == 3; w = w[None] if one else w; w = np.concatenate([np.repeat(self.still[None], len(w), 0), w, *(w[:, b:b + 1] @ m for b, m in self.hang)], 1); return w[0] if one else w
+        one = w.ndim == 3; w = w[None] if one else w; more = [w[:, b:b + 1] @ m for b, m in self.hang]
+        for (b, m), at in zip(self.hang, more): at[..., :3, :3] = w[:, b:b + 1, :3, :3] / stretch(w[:, b:b + 1]) @ m[:3, :3]
+        w = np.concatenate([np.repeat(self.still[None], len(w), 0), w, *more], 1); return w[0] if one else w
     @classmethod
-    def of(cls, sk, height, points): return cls(sk.names, sk.parents, sk.REST, height, points)
+    def of(cls, sk, height, points, tall=1):
+        """a skeleton with bones that change size says in HANG what they hang on"""
+        return cls(sk.names, getattr(sk, 'HANG', sk.parents), sk.REST, height, points, tall, hasattr(sk, 'HANG'))
     def weights(self, w): return np.pad(w, ((0, 0), (self.first, len(self.hang))))
 def at_rest(sk):
     """how a skeleton stands in sculpt space, mm. The ones on the game's own bones only know it in the game's space"""
@@ -70,19 +75,23 @@ class Hung:
 class Lamps:
     """eyes that go dark when the page says so. What glows lies 3 mm over the eyeball, on a bone of its own, and sinks into it. sheet: number of the eyes in mesh.npz.
     eyes = Lamps(sk), then Hung(sk, eyes.points) or **eyes.points in Bones, Lamp=dict(over='Eye', glow=...) last in dress(), and Clips(eyes.lit(anims, bones), {})"""
-    def __init__(self, sk, sheet=2, deep=12):
+    def __init__(self, sk, sheet=2, deep=12, tall=1):
+        deep = deep / tall; over = 3 / tall
         d = np.load('game/mesh.npz'); tri = d['tri_uv'][d['sheet'] == sheet]; bone = d['weights'][d['vert'][tri[:, 0]]].argmax(1); img = np.asarray(Image.open('game/eye_glow.jpg').convert('L').resize((1024, 1024)), float)
         mix = np.random.default_rng(3).dirichlet((1, 1, 1), 24); spots, uv = mix @ d['pos'][d['vert'][tri]], mix @ d['uv'][tri] % 1 * 1023; bright = img[uv[..., 1].astype(int), uv[..., 0].astype(int)]; face = mix @ d['nrm'][d['vert'][tri]]
         self.points, self.sink, rest = {}, {}, at_rest(sk); seen = np.zeros(bright.shape)
         for b in np.unique(bone):
             eye = sk.parents[b] if sk.parents[b] in bone else b; mine = bone == eye; way = (bright[mine][..., None] * face[mine]).sum((0, 1)); way /= np.linalg.norm(way)      # a pupil looks where its eye does
-            self.points[f'Lamp_{sk.names[b]}'] = sk.names[b], rest[b][:3, 3]; self.sink[f'Lamp_{sk.names[b]}'] = -deep * way; seen[bone == b] = 3 - deep * face[bone == b] @ way
+            self.points[f'Lamp_{sk.names[b]}'] = sk.names[b], rest[b][:3, 3]; self.sink[f'Lamp_{sk.names[b]}'] = -deep * way; seen[bone == b] = (over - deep * face[bone == b] @ way) * tall
         self.left = (bright * (seen > -1)).sum() / bright.sum(); assert self.left < .05, f'{self.left:.0%} of the glow still shows when the eyes are dark'
-    def lit(self, a, bones):
-        """the moves of anims.npz with these bones in them, how bright when is in page/about.js"""
-        text = open('page/about.js', encoding='utf-8').read(); text = text[text.index('glows:'):]; text = text[:re.search(r'\n  },?\s', text).start()]; out = {}
+    def lit(self, a, bones, on=None):
+        """the moves of anims.npz with these bones in them, how bright when is in page/about.js. on: move -> [from, to] in seconds for every eye, when it isn't"""
+        out = {}
+        if on is None: text = open('page/about.js', encoding='utf-8').read(); text = text[text.index('glows:'):]; text = text[:re.search(r'\n  },?\s', text).start()]
         for k in [k[:-2] for k in a if k.endswith('_t')]:
-            t, w = a[k + '_t'], bones.whole(a[k + '_w']); keys = re.search(rf'\b{k}: \[(\[.*?\])\]', text)
+            t, w = a[k + '_t'], bones.whole(a[k + '_w']); keys = on is None and re.search(rf'\b{k}: \[(\[.*?\])\]', text)
+            for (n, way), (start, end) in zip(self.sink.items(), on and (on.get(k) or [(9e9, 9e9)] * len(self.sink)) or ()):
+                i = bones.names.index(n); dark = np.clip(np.maximum(start - t, t - end) / .1 + .5, 0, 1); w[:, i, :3, 3] += dark[:, None] * (w[:, i, :3, :3] @ way)
             if keys:
                 keys = np.array(re.findall(r'\[([\d.]+), ([\d.]+)\]', keys[1]), float); off = np.clip((.4 - np.interp(t, *keys.T)) / .1, 0, 1)
                 for n, way in self.sink.items(): i = bones.names.index(n); w[:, i, :3, 3] += off[:, None] * (w[:, i, :3, :3] @ way)
@@ -116,10 +125,12 @@ class Creature:
     def game(self, world): w = self.turn.T @ world @ self.turn; w = w.copy(); w[..., :3, 3] *= self.unit; return w
 
     def rows(self, world):
-        """world matrices to place and turn next to the parent"""
-        up = np.array(self.sk.parents); m = np.where((up < 0)[:, None, None], world, np.linalg.inv(world[..., up, :, :]) @ world); return np.concatenate([m[..., :3, 3], R.from_matrix(m[..., :3, :3].reshape(-1, 3, 3)).as_quat().reshape(*m.shape[:-2], 4)], -1)
+        """world matrices to place, turn and size next to the parent"""
+        up = np.array(self.sk.parents); m = np.where((up < 0)[:, None, None], world, np.linalg.inv(world[..., up, :, :]) @ world); size = stretch(m); turn = m[..., :3, :3] / size
+        off = np.abs(turn.swapaxes(-1, -2) @ turn - np.eye(3)).max((-1, -2)); assert off.max() < .02, f'{self.sk.names[np.argwhere(off == off.max())[0][-1]]} hangs on a squashed bone and gets skewed'
+        return np.concatenate([m[..., :3, 3], R.from_matrix(turn.reshape(-1, 3, 3)).as_quat().reshape(*m.shape[:-2], 4), size[..., 0, :]], -1)
     def skeleton(self):
-        n = f'{self.name}_Base'; file = f'{self.dir}/{n}.GR2'; self.bones = dict(bones=self.sk.names, parents=np.array(self.sk.parents), rest=self.rows(self.rest)); pack.save(f'{self.work}/bones.pack', **self.bones); run(GR2, 'bones', f'{self.work}/bones.pack', f'{ROOT}/{file}')
+        n = f'{self.name}_Base'; file = f'{self.dir}/{n}.GR2'; self.bones = dict(bones=self.sk.names, parents=np.array(self.sk.parents), rest=self.rows(self.rest)[:, :7]); pack.save(f'{self.work}/bones.pack', **self.bones); run(GR2, 'bones', f'{self.work}/bones.pack', f'{ROOT}/{file}')
         old = self.van.get('skeleton')
         if old is None:
             head = self.van['head']; high = self.rest[self.sk.names.index('Dummy_OverheadFX'), 1, 3]; socket = lambda k, bone, m: Node('Sockets', Name=k, Bone=bone, BoneConstraint='', ConstraintsPos=0, ConstraintsRot=0, Transform=m)
@@ -211,7 +222,7 @@ class Creature:
             ids = np.flatnonzero(sheet == of); new = np.zeros(len(sheet), int); new[ids] = len(sheet) + np.arange(len(ids)); lists = [np.concatenate([t, new[t[sheet[t[:, 0]] == of]]]) for t in lists]; hung = self.whole['weights'][ids]
             for i, n in enumerate(self.sk.names):
                 if n.startswith('Lamp_'): b = self.sk.names.index(n[5:]); hung[:, i], hung[:, b] = hung[:, b].copy(), 0
-            extra = dict(pos=self.whole['pos'][ids] + 3 * self.whole['nrm'][ids], nrm=self.whole['nrm'][ids], uv=self.whole['uv'][ids], weights=hung); self.whole = {k: np.concatenate([v, extra[k]]) for k, v in self.whole.items()}; sheet = np.r_[sheet, np.full(len(ids), s)]
+            extra = dict(pos=self.whole['pos'][ids] + .003 / self.unit * self.whole['nrm'][ids], nrm=self.whole['nrm'][ids], uv=self.whole['uv'][ids], weights=hung); self.whole = {k: np.concatenate([v, extra[k]]) for k, v in self.whole.items()}; sheet = np.r_[sheet, np.full(len(ids), s)]
         self.sheet = sheet
         self.body({n: self.whole for n, _ in look.values()}, [({n: t[sheet[t[:, 0]] == s] for s, (n, _) in look.items()}, away) for t, away in zip(lists, (*far, None))], dict(look.values()))
 
@@ -222,7 +233,7 @@ class Creature:
         for k, (t, world, events) in clips.items():
             w = self.game(world)
             if fix: w = fix(w)
-            n = f'{self.name}_{k}'; out[n + '.t'] = np.asarray(t, float) - t[0]; out[n + '.at'] = self.rows(w); full[k] = n; file = f'{self.dir}/Moves/{n}.GR2'
+            n = f'{self.name}_{k}'; out[n + '.t'] = np.asarray(t, float) - t[0]; rows = self.rows(w); out[n + '.at'] = rows[..., :7]; full[k] = n; out |= {n + '.size': rows[..., 7:]} if np.abs(rows[..., 7:] - 1).max() > 2e-3 else {}; file = f'{self.dir}/Moves/{n}.GR2'
             self.add('AnimationBank', ID=self.id('move', k), Name=n, AdditiveLoopingAnimationID='', AdditiveLoopingBlendTime=0, AdditiveLoopingStart=0, AnchorHand=0, Duration=f'{t[-1] - t[0]:.6g}', IsPoseBank=False, LeftTransitionAnimation='', Looping=any(e == 'loop' for e in events), Offset=0, PreviewVisualResource=self.id('body'), RightTransitionAnimation='',
                 SkeletonResource=self.skel, SourceFile=file, SupportingLeg=0, Template=f'{file[:-4]}.Anim.0', TimeStep=1 / 30, kids=[happens(*e) for e in events if e != 'loop'])
         pack.save(f'{self.work}/moves.pack', clips=list(full.values()), skeleton=self.skel, bones=self.bones['bones'], **out); os.makedirs(f'{ROOT}/{self.dir}/Moves', exist_ok=True); run(GR2, 'moves', f'{self.work}/moves.pack', f'{ROOT}/{self.dir}/Moves')
@@ -284,9 +295,10 @@ class Creature:
         write(f'Public/{MOD}/Content/Assets/Characters/{self.name.title()}/[PAK]_{self.name}/_merged', self.banks); shutil.rmtree(self.work, ignore_errors=True)
 
 class Clips:
-    """cuts our moves into what the game wants to play and says where they go. where: move name -> slots, from larian/<creature>/slots.json"""
-    def __init__(self, a, where, whole=None):
-        self.a, self.clips, self.slots, self.whole = a, {}, {}, whole or (lambda w: w); self.where = {re.sub('^.*?_DFLT_', '', k): v for k, v in where.items()}
+    """cuts our moves into what the game wants to play and says where they go. where: move name -> slots, from larian/<creature>/slots.json.
+    parents: for bones that get squashed, or what hangs on them comes out skewed halfway between two poses"""
+    def __init__(self, a, where, whole=None, parents=None):
+        self.parents = parents; self.a, self.clips, self.slots, self.whole = a, {}, {}, whole or (lambda w: w); self.where = {re.sub('^.*?_DFLT_', '', k): v for k, v in where.items()}
     def pose(self, src, at=0): return self.whole(self.a[src + '_w'][at]) if isinstance(src, str) else src[1][at]
     def get(self, src): return (self.a[src + '_t'], self.whole(self.a[src + '_w'])) if isinstance(src, str) else src
     def cut(self, src, start=0., end=1e9): t, w = self.get(src); i = (t >= start - 1e-4) & (t <= end + 1e-4); return t[i] - t[i][0], w[i]
@@ -301,7 +313,7 @@ class Clips:
         """src: a move, or times and poses. events: (what, second in the whole move) or loop. keys: the game's names for where it plays"""
         t, w = self.get(src); i = (t >= start - 1e-4) & (t <= (t[-1] if end is None else end) + 1e-4)
         self.clips[name] = t[i], w[i], [e if e == 'loop' else (e[0], e[1] - start, *e[2:]) for e in events]; self.slots[name] = [k for n in keys for k in self.where.get(n, [n])]
-    def ease(self, x, y, long): t = np.arange(round(long * 30) + 1) / 30; s = t / t[-1]; return t, between(x, y, s * s * (3 - 2 * s))
+    def ease(self, x, y, long): t = np.arange(round(long * 30) + 1) / 30; s = t / t[-1]; return t, between(x, y, s * s * (3 - 2 * s), self.parents)
     def steps(self, src, bones, low=8):
         """when each foot comes down"""
         t, w = self.get(src); out = []
@@ -377,6 +389,7 @@ def animal(name, parent, stats, level, title=None, spells=(), statuses=(), tags=
     key = uid(WHO.upper(), 'template', name); node = Node('GameObjects', *carries(spells, statuses, tags, loot), *steps, kinds={**TEMPLATE, 'LadderLoopSpeed': 'float'}, **more, **(dict(DisplayName=(f'@{title}', 1)) if title else {}), LevelName='', LevelOverride=level, MapKey=key, Name=name, ParentTemplateId=parent, Stats=stats, Type='character')
     write(f'Public/{MOD}/RootTemplates/{key}', dict(Templates=[node])); return key
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12)
+def stretch(m): return np.linalg.norm(m[..., :3, :3], axis=-2, keepdims=True)       # how long each axis of a bone is
 EFFECT = dict(Enabled='bool', EffectResourceGuid='guid', UUID='guid', StartTextKey='LSString', EndTextKey='LSString', Value='LSString', MaxDistance='float', MinDistance='float', **dict.fromkeys(('DetachSource', 'DetachTarget', 'KeepRotation', 'KeepScale', 'MainHand', 'OffHand', 'UseDistance', 'UseOrientDirection', 'UseScaleOverride'), 'bool'))
 def effect(name, *parts):
     """the game's effects on a bone of ours, from one moment of a move to another. parts: (effect id, bone, start, end), the last two can be left out"""
@@ -420,8 +433,13 @@ def happens(what, t, long=.1, track=0):
     if what.startswith('Vocal'): return Node('Events', Node('Properties', kinds=dict(EVocalType='uint8', SoundObjectIndex='uint8'), EVocalType=VOICE[what[6:]], SoundObjectIndex=4), TextKeyType=13, **v)
     return Node('Events', Node('Properties'), TextKeyType=8 if what.startswith('Cast') and what != 'CastSlash' else 15 if what == 'React' else 0, **v)
 
-def between(a, b, at):
-    """world matrices on the way from pose a to pose b, both rigid per bone"""
-    out = np.repeat(a[None], len(at), 0); s = np.asarray(at)[:, None]
-    for i in range(len(a)): q = R.from_matrix(a[i, :3, :3]); out[:, i, :3, :3] = (q * R.from_rotvec((q.inv() * R.from_matrix(b[i, :3, :3])).as_rotvec() * s)).as_matrix(); out[:, i, :3, 3] = a[i, :3, 3] * (1 - s) + b[i, :3, 3] * s
+def between(a, b, at, parents=None):
+    """world matrices on the way from pose a to pose b"""
+    if parents is not None:
+        a, b = (np.stack([np.linalg.inv(w[p]) @ m if p >= 0 else m for p, m in zip(parents, w)]) for w in (a, b)); out = between(a, b, at)
+        for i, p in enumerate(parents):
+            if p >= 0: out[:, i] = out[:, p] @ out[:, i]
+        return out
+    out = np.repeat(a[None], len(at), 0); s = np.asarray(at)[:, None]; big, then = stretch(a), stretch(b)
+    for i in range(len(a)): q = R.from_matrix(a[i, :3, :3] / big[i]); out[:, i, :3, :3] = (q * R.from_rotvec((q.inv() * R.from_matrix(b[i, :3, :3] / then[i])).as_rotvec() * s)).as_matrix() * (big[i] * (1 - s[:, None]) + then[i] * s[:, None]); out[:, i, :3, 3] = a[i, :3, 3] * (1 - s) + b[i, :3, 3] * s
     return out
