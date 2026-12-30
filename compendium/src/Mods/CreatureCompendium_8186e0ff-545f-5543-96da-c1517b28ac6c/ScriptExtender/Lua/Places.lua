@@ -79,8 +79,6 @@ end
 
 -- For taking the mod out of a save: everybody of ours goes, dead ones too, and nobody comes back.
 -- Creatures on another map aren't loaded, those have to wait until somebody goes there.
-local MAPS = { WLD_Main_A = "the Wilderness", CRE_Main_A = "the Mountain Pass", SCL_Main_A = "the Shadow-Cursed Lands",
-    BGO_Main_A = "Rivington", CTY_Main_A = "the Lower City" }
 local LATER = { BGO_Main_A = true, CTY_Main_A = true }     -- from act 3 there's no way back to the others
 
 local function clear(level)
@@ -102,21 +100,22 @@ local function clear(level)
         if spot.level == level then
             placed[spot.name] = nil
         elseif placed[spot.name] and LATER[spot.level] == LATER[level] then
-            left[MAPS[spot.level]] = true
+            left[spot.level] = true
         end
     end
     vars.Placed = placed
     local names = {}
-    for name in pairs(left) do names[#names + 1] = name end
-    if #names == 0 then return "They're all gone. Save the game now, then you can take the mod out." end
-    return "They're gone from this map. There are still some in " .. table.concat(names, " and ")
-        .. ". Go there once and they disappear by themselves, then save the game and take the mod out."
+    for map in pairs(left) do names[#names + 1] = Words(map) end
+    if #names == 0 then return Words("gone") end
+    local where = names[1]
+    for i = 2, #names do where = Words("both", where, names[i]) end
+    return Words("gone_here", where)
 end
 
 Leave:SetRequestHandler(function(_, peerId)
     local host = Osi.GetHostCharacter()
-    if Osi.GetReservedUserID(host) ~= peerId - peerId % 65536 + 1 then return { said = "Only the host can do this." } end
-    if Osi.IsInCombat(host) == 1 then return { said = "Finish the fight first." } end
+    if Osi.GetReservedUserID(host) ~= peerId - peerId % 65536 + 1 then return { said = Words("host") } end
+    if Osi.IsInCombat(host) == 1 then return { said = Words("fighting") } end
     Ext.Vars.GetModVariables(ModuleUUID).Leaving = true
     return { said = clear(Osi.GetRegion(host)), done = true }
 end)

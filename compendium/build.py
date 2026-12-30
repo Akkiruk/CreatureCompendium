@@ -14,6 +14,7 @@ src/ here is what they share"""
 import os, re, json, glob, shutil, struct, subprocess, sys
 from xml.sax.saxutils import escape
 sys.path.insert(0, 'kit/engine'); import gamefiles as g
+sys.path.insert(1, '../tools'); import translate
 HERE = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/'); V13 = os.path.dirname(HERE); TRY = '--try' in sys.argv; RELEASED = '--released' in sys.argv; sys.argv[1:] = [a for a in sys.argv[1:] if a not in ('--try', '--released')]; STAGE = HERE + ('/build/try/pak' if TRY else '/build/pak'); OUT = HERE + '/ready/CreatureCompendium.pak'; MODS, PUBLIC = f'{STAGE}/Mods/{g.MOD}', f'{STAGE}/Public/{g.MOD}'
 
 def divine(*args):
@@ -42,7 +43,7 @@ shutil.rmtree(HERE + '/build', ignore_errors=True); shutil.copytree(HERE + '/src
 who = sys.argv[1:] or sorted(os.path.basename(os.path.dirname(os.path.dirname(p))).replace('\\', '/') for p in glob.glob(V13 + '/*/src/stats.txt') if not re.search(r'_(next|body)[\\/]src', p))      # those are being reworked
 raw = [n for n in who if os.path.exists(f'{V13}/{n}/ingame.py') and not os.path.exists(f'{V13}/{n}/mod')]
 if TRY and raw: subprocess.run([sys.executable, '-B', HERE + '/kit/dry.py', *raw], env={**os.environ, 'KEEP': HERE + '/build/try'})       # without names it does all of them
-text, sheet, loot, gear, dice, spots, switches, codes, sides = {}, '', '', '', '', [], [], [], []
+text, sheet, loot, gear, dice, spots, switches, codes, sides = {}, '', '', '', '', [], [], [], []; keys = {}
 entries = json.loads(read(f'{g.LARIAN}/stats.json')); entries.update({m[1]: [(re.search(r'\nusing "(\w+)"', e) or [0, None])[1], dict(re.findall(r'data "(\w+)" "(.*)"', e))] for f in glob.glob(V13 + '/*/src/stats.txt') if not re.search(r'_(next|body)[\\/]src', f)
     for e in re.split(r'\n(?=new entry)', read(f).replace('\r', '')) for m in [re.match(r'\s*(?:\[.*\n|#.*\n)*new entry "(\w+)"', e)] if m})
 def field(name, key):
@@ -90,12 +91,12 @@ for name in who:
                 d[k] = g.uid('faction', v) if k == 'faction' else handle(v[1:]) if k == 'called' else f'{group}_{v}' if k == 'faces' else v.split(',') if k == 'has' else True if k == 'dead' else dict(zip('xyz', map(float, v.split(',')))) if k in ('mmm', 'vue', 'kota', 'dee') else v
             spots.append(d)
     for k, v in mine.items():
-        if k in used: text['h' + g.uid('text', name, k).replace('-', 'g')] = v
+        if k in used: h = 'h' + g.uid('text', name, k).replace('-', 'g'); text[h] = v; keys[h] = f'{name}/{k}'
     if set(mine) - used: print(name, 'has texts nobody uses:', *sorted(set(mine) - used))
 
 def lua(v): return '{ ' + ', '.join(f'{k} = {lua(x)}' for k, x in v.items()) + ' }' if isinstance(v, dict) else '{ ' + ', '.join(map(lua, v)) + ' }' if isinstance(v, list) else json.dumps(v)
 write(f'{MODS}/ScriptExtender/Lua/Spots.lua', '-- from the places.txt of every creature\nreturn {\n' + ''.join(f'    {lua(s)},\n' for s in spots) + '}\n')
-write(f'{MODS}/ScriptExtender/Lua/BootstrapServer.lua', ''.join(f'Ext.Require("{c}.lua")\n' for c in ['Leave', 'Lurking', 'Talk', 'Eating', *codes, 'Places']))
+write(f'{MODS}/ScriptExtender/Lua/BootstrapServer.lua', ''.join(f'Ext.Require("{c}.lua")\n' for c in ['Words', 'Leave', 'Lurking', 'Talk', 'Eating', *codes, 'Places']))
 write(f'{PUBLIC}/Stats/Generated/Data/Creatures.txt', sheet); write(f'{PUBLIC}/Stats/Generated/TreasureTable.txt', loot); gear and write(f'{PUBLIC}/Stats/Generated/Equipment.txt', gear)
 lsx(f'{PUBLIC}/Levelmaps/LevelMapValues.lsx', 328, 'LevelMapValues', f'<node id="root"><children>\n{dice}</children></node>')
 if sides:       # neutral to everybody, friends with each other. The game's own neutrals are enemies of anything evil, so say it for those two too
@@ -104,13 +105,22 @@ if sides:       # neutral to everybody, friends with each other. The game's own 
     lsx(f'{PUBLIC}/Factions/Factions.lsx', 3, 'FactionContainer', '<node id="root"><children>' + ''.join(one('Faction', Faction=('FixedString', f'Compendium_{v}'), ParentGuid=guid('cfb709b3-220f-9682-bcfb-6f0d8837462e'), UUID=guid(g.uid('faction', v))) for v in sides) + '</children></node>')
     lsx(f'{PUBLIC}/Factions/Relations.lsx', 3, 'FactionManager', '<node id="root"><children><node id="Relations"><children>' + ''.join(one('Relation', Source=guid(a), Target=guid(b), Value=('int32', 100 if a == b else 50)) for a, b in pairs) + '</children></node></children></node>')
 box = lambda key, name, words: dict(Id=key, Name=name, Type='checkbox', Default=True, Description=words)
-write(f'{MODS}/MCM_blueprint.json', json.dumps(dict(SchemaVersion=1, ModName='Creature Compendium', Optional=True, Tabs=[dict(TabId='creatures', TabName='Creatures', Settings=[
+page = (dict(SchemaVersion=1, ModName='Creature Compendium', Optional=True, Tabs=[dict(TabId='creatures', TabName='Creatures', Settings=[
     box('place_creatures', 'Put the creatures in the world', 'New creatures show up in places that fit them, the next time you load a save or enter an area. Turning this off stops new ones from showing up. The ones already in your save stay where they are.'),
     box('give_xp', 'Creatures give XP', 'Turn this off if you get enough XP already. Works right away, also for the ones that are already in your save.'),
     *(box('place_' + k, say, f'Turn this off if you do not want to run into any. The ones already in your save stay where they are.') for k, say in sorted(switches, key=lambda s: s[1]))]),
     dict(TabId='leaving', TabName='Removing this mod', Settings=[dict(Id='take_out', Name='Take every creature out of this save', Type='event_button',
         Description='Do this before you uninstall the mod. All of its creatures disappear from the save you have open and no new ones show up in it. After that save the game and take the mod out. Other saves are not touched.',
-        Options=dict(Label='Take them out', ConfirmDialog=dict(Title='Take every creature out?', Message='They are gone for good in this save, also the dead ones and what is still on them. Keep an older save if you are not sure.', ConfirmText='Take them out', CancelText='Keep them')))])]), indent=4))
+        Options=dict(Label='Take them out', ConfirmDialog=dict(Title='Take every creature out?', Message='They are gone for good in this save, also the dead ones and what is still on them. Keep an older save if you are not sure.', ConfirmText='Take them out', CancelText='Keep them')))])]))
+# what the scripts say, and the MCM page. Words.lua has the handles
+says = dict(gone="They're all gone. Save the game now, then you can take the mod out.", gone_here="They're gone from this map. There are still some in [1]. Go there once and they disappear by themselves, then save the game and take the mod out.",
+    both='[1] and [2]', host='Only the host can do this.', fighting='Finish the fight first.', no_save='Load the save you want to clean first.',
+    WLD_Main_A='the Wilderness', CRE_Main_A='the Mountain Pass', SCL_Main_A='the Shadow-Cursed Lands', BGO_Main_A='Rivington', CTY_Main_A='the Lower City')
+own = {**translate.labels('compendium', page), **{f'compendium/says.{k}': v for k, v in says.items()}}
+if not sys.argv[1:]: translate.save(translate.HERE + '/compendium_page.json', json.dumps(own, indent=0, ensure_ascii=False))
+for k, v in own.items(): text[translate.handle(k)] = v; keys[translate.handle(k)] = k
+write(f'{MODS}/MCM_blueprint.json', json.dumps(page, indent=4))
+write(f'{MODS}/ScriptExtender/Lua/Words.lua', '-- build.py writes this\nlocal WORDS = {\n' + ''.join(f'    {k} = "{translate.handle("compendium/says." + k)}",\n' for k in says) + '}\n\nfunction Words(key, ...)\n    local said = Ext.Loca.GetTranslatedString(WORDS[key])\n    for i, word in ipairs({ ... }) do said = said:gsub("%[" .. i .. "%]", word) end\n    return said\nend\n')
 
 # spells and statuses that don't exist, and Lua that doesn't load
 known = set(re.findall(r'(?:new (?:entry|equipment)|data "StackId") "(\w+)"', '\n'.join(map(read, files('.txt', f'{PUBLIC}/Stats'))))); named = r'\b(?:Target|Shout|Zone|Projectile|Rush|EQP)_Compendium_\w+|\bCOMPENDIUM_\w+|\bCompendium_\w+'
@@ -147,7 +157,7 @@ if still: sys.exit(f'no SpellAnimation: {still}')
 jumps = [name for name, reach in re.findall(r'new entry "(Target_\w+_(?:Leap|Pounce|Dive|Lunge))"\n(?:(?!new entry).*\n)*?data "TargetRadius" "([\d.]+)"', sheet) if float(reach) > 1.5]
 if jumps: sys.exit(f'jumps with a reach over 1.5: {jumps}')
 for f in files('.lua'):        # luac here is 5.1, it doesn't know //
-    r = subprocess.run(['luac', '-p', '-'], input=read(f).replace('//', '/'), capture_output=True, text=True)
+    r = subprocess.run(['luac', '-p', '-'], input=read(f).replace('//', '/'), capture_output=True, text=True, encoding='utf-8')
     if r.returncode: sys.exit(f'{f}: {r.stderr}')
 
 # a save only knows a creature by its ids, so what was out once has to stay
@@ -170,6 +180,10 @@ if listed: lsx(gui + '/metadata.lsx', 319, 'config', f'<node id="config"><childr
 
 xml = STAGE + '/Localization/English/CreatureCompendium.xml'; write(xml, '<?xml version="1.0" encoding="utf-8"?>\n<contentList>\n' + ''.join(f'  <content contentuid="{k}" version="1">{escape(v)}</content>\n' for k, v in text.items()) + '</contentList>\n')
 divine('-a', 'convert-loca', '-s', xml, '-d', xml[:-4] + '.loca'); os.remove(xml)
+for lang in [*translate.LANGS, *translate.SAME]:
+    words = translate.text_for(lang); there = {h: words[k] for h, k in keys.items() if h in text and k in words}
+    if len(there) < len(text): print(f'{lang}: {len(text) - len(there)} texts still in English')
+    if there: xml = f'{STAGE}/Localization/{lang}/CreatureCompendium.xml'; write(xml, translate.loca(there)); divine('-a', 'convert-loca', '-s', xml, '-d', xml[:-4] + '.loca'); os.remove(xml)
 for f in files('.lsx'):
     if not f.endswith(('/meta.lsx', '/LevelMapValues.lsx', '/Factions.lsx', '/Relations.lsx')): divine('-a', 'convert-resource', '-s', f, '-d', f[:-4] + '.lsf'); os.remove(f)
 os.makedirs(HERE + '/ready', exist_ok=True); divine('-a', 'create-package', '-s', STAGE, '-d', OUT, '-c', 'lz4hc')
