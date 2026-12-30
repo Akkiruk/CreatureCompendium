@@ -1,6 +1,7 @@
 [panther] Panther
 # over the dead animal in the bushes, off the road up to Rosymorn. The nave is all blocked floor, nobody can get to it there
-CRE_Main_A kill Compendium_Panther -11.75 19.7 -27.25
+# Dynamic Extra Encounters has an ambush 8 m away, then it hunts on the slope below the stairs
+CRE_Main_A kill Compendium_Panther -11.75 19.7 -27.25 dee=-20,18.5,-8
 [polar_bear] Polar bear
 # on the path at the top of the craggy climb, near the broken cable car. The far end of the pass has ghouls and Elminster
 CRE_Main_A den Compendium_PolarBear -68 47 -72

@@ -8,7 +8,7 @@ Every creature brings its own things, so chats don't get in each other's way: v1
   equipment.txt    what it carries, lists for Equipment= in its template
   places.txt  [id] name of its switch in the settings, then: level spot template x y z [faces=spot] [has=STATUS] [dead]
               [faction=word] a neutral group of its own, everyone with the same word sticks together   [lurks=POSE_STATUS called=@key] looks like something else until you're close. A _MASK status goes the same way
-              [mmm=x,y,z] stands there instead when Many More Monsters is in, for spots right next to somebody of theirs
+              [mmm=x,y,z] stands there instead when Many More Monsters is in, for spots right next to somebody of theirs. vue= is the same for Valkrana's Undead Encounters, kota= for Knowledge of the Ancients, dee= for Dynamic Extra Encounters
 In stats.txt "@moves:Bite" is what ingame.py called Bite, "@effect:Name" an effect from there. In code.lua "@key" is a line to say, from gamefiles barks(). Talk.lua has Talk, Say and Near for it.
 src/ here is what they share"""
 import os, re, json, glob, shutil, struct, subprocess, sys
@@ -43,6 +43,25 @@ who = sys.argv[1:] or sorted(os.path.basename(os.path.dirname(os.path.dirname(p)
 raw = [n for n in who if os.path.exists(f'{V13}/{n}/ingame.py') and not os.path.exists(f'{V13}/{n}/mod')]
 if TRY and raw: subprocess.run([sys.executable, '-B', HERE + '/kit/dry.py', *raw], env={**os.environ, 'KEEP': HERE + '/build/try'})       # without names it does all of them
 text, sheet, loot, gear, dice, spots, switches, codes, sides = {}, '', '', '', '', [], [], [], []
+entries = json.loads(read(f'{g.LARIAN}/stats.json')); entries.update({m[1]: [(re.search(r'\nusing "(\w+)"', e) or [0, None])[1], dict(re.findall(r'data "(\w+)" "(.*)"', e))] for f in glob.glob(V13 + '/*/src/stats.txt') if not re.search(r'_(next|body)[\\/]src', f)
+    for e in re.split(r'\n(?=new entry)', read(f).replace('\r', '')) for m in [re.match(r'\s*(?:\[.*\n|#.*\n)*new entry "(\w+)"', e)] if m})
+def field(name, key):
+    while name in entries:
+        if key in entries[name][1]: return entries[name][1][key]
+        if entries[name][0] == name: return ''
+        name = entries[name][0]
+    return ''
+def plain_last(sheet_name, xml):
+    """when somebody walks off the game hits them with the last unarmed attack in the list, and if that one can't be used right then nothing happens. So one that always works goes last, a single hit if there is one"""
+    skills = re.findall(r'[ \t]*<node id="Skill">.*?</node>\s*?\n', xml, re.S); names = [re.search(r'id="Skill" type="FixedString" value="(\w+)"', k)[1] for k in skills]
+    blows = [n for n in names if 'MeleeUnarmedAttack' in field(n, 'SpellRoll')]
+    good = [n for n in blows if not field(n, 'Cooldown') and 'HasStatus' not in field(n, 'TargetConditions') and 'Metal' not in field(n, 'TargetConditions')]
+    if 'AttackOfOpportunity' not in field(sheet_name, 'Passives').split(';') or not blows: return xml
+    if not good and any('MainMeleeWeapon' in field(n, 'SpellSuccess') for n in names): return xml      # it uses its weapon for that
+    if not good: sys.exit(f'{sheet_name} has nothing to hit with when somebody walks off: {blows}')
+    pick = sorted(good, key=lambda n: 'Cast2' in field(n, 'SpellRoll'))[0]; block = skills[names.index(pick)]; end = skills[-1]
+    if TRY: print(f'  {sheet_name}: {pick}')
+    return xml if block == end else xml.replace(block, '', 1).replace(end, end + block, 1)
 for name in who:
     at = f'{V13}/{name}'; mod = f'{HERE}/build/try/{name}'; mod = mod if os.path.exists(mod) else at + '/mod'; mine = dict(line.split(' = ', 1) for line in read(at + '/src/text.txt').splitlines() if ' = ' in line); used = set(); title = ''.join(w.title() for w in name.split('_'))
     if not os.path.exists(mod): print(name, 'has no mod/ yet, run its ingame.py. Left out'); continue
@@ -50,7 +69,7 @@ for name in who:
     def handle(k):
         if k not in mine: sys.exit(f'{name}: no text for @{k}')
         used.add(k); return 'h' + g.uid('text', name, k).replace('-', 'g')
-    for f in files('.lsx', mod): write(STAGE + f[len(mod):], re.sub(r'("Height" type="int32" value="4096" />\s*<attribute id="Width" type="int32" value="4096")([^\0]{0,400}?"SourceFile"[^>]*/(\w+\.DDS)")', shrink, re.sub(r'(?<=")@(\w+)(?=")', lambda m: handle(m[1]), read(f))))
+    for f in files('.lsx', mod): write(STAGE + f[len(mod):], re.sub(r'("Height" type="int32" value="4096" />\s*<attribute id="Width" type="int32" value="4096")([^\0]{0,400}?"SourceFile"[^>]*/(\w+\.DDS)")', shrink, re.sub(r'(?<=")@(\w+)(?=")', lambda m: handle(m[1]), plain_last((re.search(r'id="Stats" type="FixedString" value="(\w+)"', read(f)) or [0, ''])[1], read(f)))))
     if halved: sys.exit(f'{name}: 2048 now, but the game gets told 4096: {sorted(halved)}')
     stats = re.sub(r'"@(moves|effect):(\w+)"', lambda m: '"' + (moves[m[2]] if m[1] == 'moves' else g.uid('effect', m[2])) + '"', read(at + '/src/stats.txt')); sheet += re.sub(r'(?<=")@(\w+)(?=")', lambda m: handle(m[1]) + ';1', stats).strip() + '\n\n'
     for f in glob.glob(at + '/src/ai_*.txt'): write(f'{PUBLIC}/AI/Archetypes/compendium_{os.path.basename(f)[3:]}', read(f))
@@ -66,9 +85,9 @@ for name in who:
             level, spot, body, x, y, z, *more = line.split(); d = dict(name=f'{group}_{spot}', creature=group, level=level, what=bodies[body], x=float(x), y=float(y), z=float(z))
             for m in more:
                 k, _, v = m.partition('=')
-                if k not in ('faces', 'has', 'faction', 'dead', 'lurks', 'called', 'mmm'): sys.exit(f'{name}: what is {m} in places.txt?')
+                if k not in ('faces', 'has', 'faction', 'dead', 'lurks', 'called', 'mmm', 'vue', 'kota', 'dee'): sys.exit(f'{name}: what is {m} in places.txt?')
                 if k == 'faction' and v not in sides: sides.append(v)
-                d[k] = g.uid('faction', v) if k == 'faction' else handle(v[1:]) if k == 'called' else f'{group}_{v}' if k == 'faces' else v.split(',') if k == 'has' else True if k == 'dead' else dict(zip('xyz', map(float, v.split(',')))) if k == 'mmm' else v
+                d[k] = g.uid('faction', v) if k == 'faction' else handle(v[1:]) if k == 'called' else f'{group}_{v}' if k == 'faces' else v.split(',') if k == 'has' else True if k == 'dead' else dict(zip('xyz', map(float, v.split(',')))) if k in ('mmm', 'vue', 'kota', 'dee') else v
             spots.append(d)
     for k, v in mine.items():
         if k in used: text['h' + g.uid('text', name, k).replace('-', 'g')] = v
@@ -76,7 +95,7 @@ for name in who:
 
 def lua(v): return '{ ' + ', '.join(f'{k} = {lua(x)}' for k, x in v.items()) + ' }' if isinstance(v, dict) else '{ ' + ', '.join(map(lua, v)) + ' }' if isinstance(v, list) else json.dumps(v)
 write(f'{MODS}/ScriptExtender/Lua/Spots.lua', '-- from the places.txt of every creature\nreturn {\n' + ''.join(f'    {lua(s)},\n' for s in spots) + '}\n')
-write(f'{MODS}/ScriptExtender/Lua/BootstrapServer.lua', ''.join(f'Ext.Require("{c}.lua")\n' for c in ['Lurking', 'Talk', 'Eating', *codes, 'Places']))
+write(f'{MODS}/ScriptExtender/Lua/BootstrapServer.lua', ''.join(f'Ext.Require("{c}.lua")\n' for c in ['Leave', 'Lurking', 'Talk', 'Eating', *codes, 'Places']))
 write(f'{PUBLIC}/Stats/Generated/Data/Creatures.txt', sheet); write(f'{PUBLIC}/Stats/Generated/TreasureTable.txt', loot); gear and write(f'{PUBLIC}/Stats/Generated/Equipment.txt', gear)
 lsx(f'{PUBLIC}/Levelmaps/LevelMapValues.lsx', 328, 'LevelMapValues', f'<node id="root"><children>\n{dice}</children></node>')
 if sides:       # neutral to everybody, friends with each other. The game's own neutrals are enemies of anything evil, so say it for those two too
@@ -88,7 +107,10 @@ box = lambda key, name, words: dict(Id=key, Name=name, Type='checkbox', Default=
 write(f'{MODS}/MCM_blueprint.json', json.dumps(dict(SchemaVersion=1, ModName='Creature Compendium', Optional=True, Tabs=[dict(TabId='creatures', TabName='Creatures', Settings=[
     box('place_creatures', 'Put the creatures in the world', 'New creatures show up in places that fit them, the next time you load a save or enter an area. Turning this off stops new ones from showing up. The ones already in your save stay where they are.'),
     box('give_xp', 'Creatures give XP', 'Turn this off if you get enough XP already. Works right away, also for the ones that are already in your save.'),
-    *(box('place_' + k, say, f'Turn this off if you do not want to run into any. The ones already in your save stay where they are.') for k, say in sorted(switches, key=lambda s: s[1]))])]), indent=4))
+    *(box('place_' + k, say, f'Turn this off if you do not want to run into any. The ones already in your save stay where they are.') for k, say in sorted(switches, key=lambda s: s[1]))]),
+    dict(TabId='leaving', TabName='Removing this mod', Settings=[dict(Id='take_out', Name='Take every creature out of this save', Type='event_button',
+        Description='Do this before you uninstall the mod. All of its creatures disappear from the save you have open and no new ones show up in it. After that save the game and take the mod out. Other saves are not touched.',
+        Options=dict(Label='Take them out', ConfirmDialog=dict(Title='Take every creature out?', Message='They are gone for good in this save, also the dead ones and what is still on them. Keep an older save if you are not sure.', ConfirmText='Take them out', CancelText='Keep them')))])]), indent=4))
 
 # spells and statuses that don't exist, and Lua that doesn't load
 known = set(re.findall(r'(?:new (?:entry|equipment)|data "StackId") "(\w+)"', '\n'.join(map(read, files('.txt', f'{PUBLIC}/Stats'))))); named = r'\b(?:Target|Shout|Zone|Projectile|Rush|EQP)_Compendium_\w+|\bCOMPENDIUM_\w+|\bCompendium_\w+'

@@ -1,4 +1,4 @@
 new equipment "EQP_Compendium_Merrow"
 add initialweaponset "Melee"
 add equipmentgroup
-add equipment entry "WPN_Trident"
+add equipment entry "WPN_Kuotoa_Spear"

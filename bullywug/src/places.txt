@@ -1,6 +1,7 @@
 [bullywug] Bullywugs
 # on top of the buried chest by the south edge of the swamp, Sunlit Wetlands. The redcaps are 27 m north
-WLD_Main_A chest_1 Compendium_Bullywug_Croaker 3 1.2 218
-WLD_Main_A chest_2 Compendium_Bullywug 0 0.6 216 faces=chest_1
-WLD_Main_A chest_3 Compendium_Bullywug 5.5 0.8 216 faces=chest_1
-WLD_Main_A chest_4 Compendium_Bullywug 8.5 0.4 218
+# Dynamic Extra Encounters lets a giant frog walk right over the chest, then they sit on the shore of the bog
+WLD_Main_A chest_1 Compendium_Bullywug_Croaker 3 1.2 218 dee=40,0.4,244
+WLD_Main_A chest_2 Compendium_Bullywug 0 0.6 216 faces=chest_1 dee=37.2,0.2,242.2
+WLD_Main_A chest_3 Compendium_Bullywug 5.5 0.8 216 faces=chest_1 dee=42.2,0.2,241.2
+WLD_Main_A chest_4 Compendium_Bullywug 8.5 0.4 218 dee=43,0.2,247
